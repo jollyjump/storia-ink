@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Smash the Trash - storia.ink</title>
+<meta name="description" content="A living map of Sofia: mark what needs cleaning, show what has been done, and find people to build small things with.">
+
+<meta property="og:title" content="Smash the Trash">
+<meta property="og:description" content="Mark it. Clean it. Show it.">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/map.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../">
+    <span class="logo" aria-hidden="true">s</span>
+    <div class="brand-text">
+      <h1>Smash the Trash</h1>
+      <p data-i18n="tagline">Together we make Sofia cleaner and better</p>
+    </div>
+  </a>
+  <div class="topbar-right">
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <button class="lang-toggle" id="langToggle" type="button">EN</button>
+  </div>
+</header>
+
+<nav class="filterbar" id="filterbar">
+  <button class="chip active" data-filter="all"     data-i18n="filterAll">All</button>
+  <button class="chip"        data-filter="open"    data-i18n="filterOpen">Needs cleaning</button>
+  <button class="chip"        data-filter="done"    data-i18n="filterDone">Cleaned</button>
+  <button class="chip"        data-filter="project" data-i18n="filterProject">Projects</button>
+</nav>
+
+<main class="map-main">
+  <div id="map" role="application" aria-label="Map of Sofia"></div>
+
+  <button class="locate-btn" id="locateBtn" type="button" data-i18n-title="locateMe">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <circle cx="12" cy="12" r="3.2" fill="currentColor"/>
+      <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <div class="fab-group">
+    <button class="fab fab-project" id="addProjectBtn" type="button">
+      <span class="fab-icon" aria-hidden="true">+</span>
+      <span data-i18n="addProject">Propose a project</span>
+    </button>
+    <button class="fab fab-trash" id="addTrashBtn" type="button">
+      <span class="fab-icon" aria-hidden="true">+</span>
+      <span data-i18n="addTrash">Report a spot</span>
+    </button>
+  </div>
+</main>
+
+<div class="picker" id="picker" hidden>
+  <div class="crosshair" aria-hidden="true">
+    <svg viewBox="0 0 40 52" width="40" height="52">
+      <path d="M20 2C11.7 2 5 8.7 5 17c0 10.5 13.2 30.5 14 31.6.4.6 1.6.6 2 0C21.8 47.5 35 27.5 35 17c0-8.3-6.7-15-15-15z"
+            fill="var(--pin-color, #c0392b)" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="20" cy="17" r="5.5" fill="#fff"/>
+    </svg>
+  </div>
+  <div class="picker-bar">
+    <p class="picker-text" data-i18n="pickHint">Move the map so the pin sits on the right place, then continue.</p>
+    <div class="picker-actions">
+      <button class="btn ghost" id="pickerCancel" type="button" data-i18n="cancel">Cancel</button>
+      <button class="btn primary" id="pickerConfirm" type="button" data-i18n="continue">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+<section class="sheet" id="sheet" hidden aria-modal="true" role="dialog">
+  <button class="sheet-close" id="sheetClose" type="button" data-i18n-title="close">&times;</button>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<div class="toast" id="toast" hidden></div>
+
+<div class="setup-warning" id="setupWarning" hidden>
+  <strong>Setup incomplete</strong>
+  <span data-i18n="errorConfig">Add your Supabase URL and anon key in js/config.js.</span>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

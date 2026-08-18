@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>storia.ink</title>
+<meta name="description" content="Stories, thoughts and visions from Sofia. And a living map of small things being made better.">
+
+<meta property="og:title" content="storia.ink">
+<meta property="og:description" content="Small things, done together, change a city.">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="./">
+    <span class="logo" aria-hidden="true">s</span>
+    <div class="brand-text">
+      <span class="wordmark">storia.ink</span>
+      <p data-i18n="siteTagline">Stories, thoughts and visions</p>
+    </div>
+  </a>
+  <div class="topbar-right">
+    <button class="lang-toggle" id="langToggle" type="button">EN</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="heroEyebrow">Sofia</p>
+      <h2 data-i18n="heroTitle">Small things, done together, change a city.</h2>
+      <p class="lede" data-i18n="heroLede"></p>
+      <p class="hero-cta">
+        <a class="btn primary" href="map/" data-i18n="openMap">Open the map</a>
+      </p>
+      <p class="signature" data-i18n="heroSignature">Steffen, Sofia</p>
+    </div>
+  </section>
+
+  <section class="sections">
+    <div class="wrap">
+      <h3 data-i18n="sectionsHeading">What lives here</h3>
+      <div class="card-grid">
+
+        <a class="card" href="map/">
+          <div class="card-head">
+            <span class="card-dot dot-red" aria-hidden="true"></span>
+            <h4 data-i18n="cardMapTitle">Smash the Trash</h4>
+          </div>
+          <p data-i18n="cardMapDesc"></p>
+        </a>
+
+        <a class="card" href="map/?filter=project">
+          <div class="card-head">
+            <span class="card-dot dot-blue" aria-hidden="true"></span>
+            <h4 data-i18n="cardProjectsTitle">Projects looking for hands</h4>
+          </div>
+          <p data-i18n="cardProjectsDesc"></p>
+        </a>
+
+        <div class="card disabled">
+          <div class="card-head">
+            <span class="card-dot dot-green" aria-hidden="true"></span>
+            <h4 data-i18n="cardImpactTitle">What came of it</h4>
+            <span class="soon" data-i18n="soon">Soon</span>
+          </div>
+          <p data-i18n="cardImpactDesc"></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="stories">
+    <div class="wrap">
+      <h3 data-i18n="storiesHeading">Stories</h3>
+      <div id="storyList"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p data-i18n="footerNote">Built in Sofia. Anyone can join.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/home.js"></script>
+</body>
+</html>
