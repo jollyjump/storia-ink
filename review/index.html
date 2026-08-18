@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Review-Interview - storia.ink</title>
+<style>
+  :root {
+    --ink: #16181a;
+    --ink-soft: #5d6167;
+    --ink-faint: #8b9096;
+    --line: #e2e4e7;
+    --bg: #f6f5f2;
+    --panel: #ffffff;
+    --accent: #1c4b3a;
+    --accent-soft: #e7efe9;
+    --red: #c0392b;
+    --amber: #d98324;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .app { max-width: 780px; margin: 0 auto; padding: 0 20px 90px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    padding: 16px 0 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 26px;
+  }
+  .brand { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 12px; }
+  .brand h1 {
+    font-size: 14px; font-weight: 700; margin: 0;
+    letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .brand .step-label { font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+  .progress-track { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width .3s ease; }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px 30px;
+  }
+  .section { display: none; }
+  .section.active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .kicker {
+    font-size: 12px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .07em; color: var(--accent); margin: 0 0 6px;
+  }
+  h2 { font-size: 24px; margin: 0 0 10px; font-weight: 800; letter-spacing: -0.01em; }
+  .intro { color: var(--ink-soft); font-size: 15px; margin: 0 0 26px; max-width: 62ch; }
+
+  .field { margin-bottom: 24px; }
+  .field:last-child { margin-bottom: 0; }
+  label.q { display: block; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .hint { display: block; font-size: 13.5px; color: var(--ink-soft); margin-bottom: 10px; }
+  .req { color: var(--red); font-size: 12px; font-weight: 800; margin-left: 3px; }
+
+  input[type="text"], input[type="date"], textarea {
+    width: 100%; font: inherit; font-size: 15px;
+    padding: 11px 12px;
+    border: 1px solid var(--line); border-radius: 7px;
+    background: #fdfdfc; color: var(--ink);
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  input:focus, textarea:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft); background: #fff;
+  }
+
+  .quote {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 14px 16px;
+    border-radius: 0 7px 7px 0;
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .quote .src {
+    display: block; margin-top: 7px;
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--accent);
+  }
+
+  .current {
+    background: #fbfaf7;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    white-space: pre-line;
+  }
+  .current .label {
+    display: block; font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: .06em;
+    color: var(--ink-faint); margin-bottom: 6px;
+  }
+
+  .task {
+    border: 1.5px solid var(--amber);
+    background: #fff8ec;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin: 0 0 24px;
+  }
+  .task h3 { margin: 0 0 8px; font-size: 16px; }
+  .task p { margin: 0 0 10px; font-size: 14.5px; color: #7a4a10; }
+  .task a.btn-link {
+    display: inline-block;
+    background: var(--ink); color: #fff;
+    padding: 10px 16px; border-radius: 7px;
+    text-decoration: none; font-weight: 700; font-size: 14px;
+  }
+
+  .check-grid { display: flex; flex-direction: column; gap: 9px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 11px 13px;
+    border: 1px solid var(--line); border-radius: 7px;
+    cursor: pointer; background: #fdfdfc; font-size: 14.5px;
+  }
+  .check-item:hover { border-color: var(--accent); }
+  .check-item input { margin-top: 3px; flex: 0 0 auto; }
+
+  .repeat-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+  .repeat-card {
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 15px; background: #fdfdfc; position: relative;
+  }
+  .repeat-card .idx {
+    font-size: 11.5px; font-weight: 800; color: var(--accent);
+    text-transform: uppercase; letter-spacing: .05em; margin-bottom: 9px;
+  }
+  .repeat-card .remove {
+    position: absolute; top: 11px; right: 12px;
+    background: none; border: none; color: var(--ink-soft);
+    font-size: 13px; cursor: pointer; text-decoration: underline;
+  }
+  .repeat-card .sub { margin-bottom: 10px; }
+  .repeat-card .sub:last-child { margin-bottom: 0; }
+  .repeat-card .sub label {
+    display: block; font-size: 12.5px; font-weight: 700;
+    margin-bottom: 4px; color: var(--ink-soft);
+  }
+  .btn-add {
+    background: var(--accent-soft); color: var(--accent);
+    border: 1px dashed var(--accent);
+    padding: 9px 14px; border-radius: 7px;
+    font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .btn-add:hover { background: #dcebe2; }
+
+  .nav-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+  button.nav-btn {
+    font: inherit; font-weight: 700; font-size: 15px;
+    padding: 12px 22px; border-radius: 7px;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer;
+  }
+  button.nav-btn.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+  button.nav-btn:hover { opacity: .88; }
+
+  .save-note { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 16px; }
+  .save-note.flash { color: var(--accent); }
+
+  ul.plain { padding-left: 18px; color: var(--ink-soft); font-size: 14.5px; margin: 0 0 20px; }
+  ul.plain li { margin-bottom: 7px; }
+
+  .export-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
+  .export-actions button {
+    font: inherit; font-weight: 700; font-size: 14px;
+    padding: 11px 16px; border-radius: 7px;
+    border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer;
+  }
+  .export-actions button.primary { background: var(--ink); color: #fff; }
+  .export-actions button:hover { opacity: .85; }
+  textarea.summary {
+    width: 100%; min-height: 320px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+    font-size: 12.5px; line-height: 1.55; background: #fbfaf7;
+  }
+  .footer-reset { text-align: center; margin-top: 22px; }
+  .footer-reset button {
+    background: none; border: none; color: var(--ink-soft);
+    font-size: 12.5px; text-decoration: underline; cursor: pointer;
+  }
+
+  @media (max-width: 560px) {
+    .panel { padding: 24px 18px; }
+    h2 { font-size: 21px; }
+    .nav-row button.nav-btn { flex: 1; padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Review · storia.ink</h1>
+      <span class="step-label" id="stepLabel">Schritt 0 von 9</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <div class="panel">
+
+    <!-- 0 INTRO -->
+    <section class="section active" data-step="0">
+      <p class="kicker">Zweite Runde</p>
+      <h2>Die Seite steht. Jetzt sag uns, wo sie falsch ist.</h2>
+      <p class="intro">
+        Auf Basis deines ersten Interviews haben wir gebaut, was du unter
+        <strong>storia.ink</strong> findest: deine Stimme auf der Startseite, darunter die Karte
+        „Smash the Trash" und das Brett für Projekte, die Hände suchen.
+      </p>
+      <p class="intro">
+        Was jetzt gebraucht wird, ist nicht Lob. Es ist die Liste dessen, was fehlt, was falsch
+        klingt und was du anders meinst. Der Text auf der Startseite ist ein <strong>Entwurf in
+        deinem Namen</strong>, geschrieben von jemand anderem. Solange du ihn nicht überschrieben
+        hast, steht dort nicht deine Stimme, sondern eine Vermutung darüber.
+      </p>
+      <ul class="plain">
+        <li>Dauer: etwa 25 Minuten, plus ein kurzer Gang vor die Tür in Abschnitt 5.</li>
+        <li>Halte die Seite in einem zweiten Fenster offen. Es gibt Fragen, die du nur beantworten kannst, während du draufschaust.</li>
+        <li>Alles wird laufend in diesem Browser gespeichert. Fenster zu, später weiter, kein Verlust.</li>
+        <li>Am Ende alles kopieren oder als Datei laden und an Ben zurück.</li>
+      </ul>
+      <div class="nav-row" style="justify-content:flex-end">
+        <button class="nav-btn" onclick="goTo(1)">Los geht's →</button>
+      </div>
+    </section>
+
+    <!-- 1 ERSTER EINDRUCK -->
+    <section class="section" data-step="1">
+      <p class="kicker">1 · Erster Eindruck</p>
+      <h2>Die ersten zehn Sekunden</h2>
+      <p class="intro">
+        Bitte beantworte das, bevor du dich durchklickst. Was du hier festhältst, ist ungefähr das,
+        was ein fremder Mensch in Sofia auch erlebt - und der klickt nicht weiter, wenn es nicht sitzt.
+      </p>
+
+      <div class="task">
+        <h3>Zuerst: Seite öffnen</h3>
+        <p>Öffne die Startseite, schau zehn Sekunden drauf, dann komm zurück. Nicht scrollen, nicht lesen. Nur schauen.</p>
+        <a class="btn-link" href="../" target="_blank" rel="noopener">storia.ink öffnen ↗</a>
+      </div>
+
+      <div class="field">
+        <label class="q">Was hast du gedacht, worum es geht?<span class="req">*</span></label>
+        <span class="hint">Nicht was es ist - was du in dem Moment vermutet hast.</span>
+        <textarea data-key="firstGuess"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Welches Gefühl hatte die Seite?<span class="req">*</span></label>
+        <span class="hint">Ein bis zwei Wörter reichen. Kalt, warm, leer, seriös, langweilig, fremd - was auch immer.</span>
+        <input type="text" data-key="firstFeel">
+      </div>
+
+      <div class="field">
+        <label class="q">Was war sofort unklar?</label>
+        <textarea data-key="firstUnclear"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Fühlt sich das nach dir an?<span class="req">*</span></label>
+        <span class="hint">Ehrlich. Wenn nein, ist das die wichtigste Antwort im ganzen Fragebogen.</span>
+        <div class="check-grid" id="feelsLikeMe">
+          <label class="check-item"><input type="radio" name="feelsMe" value="Ja, das bin ich"> Ja, das bin ich</label>
+          <label class="check-item"><input type="radio" name="feelsMe" value="Teilweise"> Teilweise</label>
+          <label class="check-item"><input type="radio" name="feelsMe" value="Nein, das ist nicht meine Stimme"> Nein, das ist nicht meine Stimme</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">Woran genau machst du das fest?</label>
+        <textarea data-key="feelsMeWhy"></textarea>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goTo(0)">← Zurück</button>
+        <button class="nav-btn" onclick="goTo(2)">Weiter →</button>
+      </div>
+    </section>
+
+    <!-- 2 DEINE STIMME -->
+    <section class="section" data-step="2">
+      <p class="kicker">2 · Deine Stimme</p>
+      <h2>Überschreib die Texte</h2>
+      <p class="intro">
+        Das steht aktuell auf der Startseite. Es wurde aus deinen Antworten im ersten Interview
+        abgeleitet, aber nicht von dir geschrieben. Schreib es um. Wenn ein Satz passt, lass ihn stehen.
+        Wenn nicht, wirf ihn weg.
+      </p>
+
+      <div class="field">
+        <div class="current"><span class="label">Aktuell · Überschrift</span>Small things, done together, change a city.</div>
+        <label class="q">Deine Überschrift<span class="req">*</span></label>
+        <span class="hint">Ein Satz. Deutsch reicht, wir übersetzen.</span>
+        <textarea data-key="heroTitleNew"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="current"><span class="label">Aktuell · Einleitung</span>I want to strengthen what happens between people, and help each person trust their own responsibility.
+
+Not as an idea. As something you can point at.</div>
+        <label class="q">Deine Einleitung<span class="req">*</span></label>
+        <span class="hint">Zwei bis vier Sätze. So, wie du es einem Menschen im Café sagen würdest.</span>
+        <textarea data-key="heroLedeNew" style="min-height:130px"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="current"><span class="label">Aktuell · Untertitel neben dem Logo</span>Stories, thoughts and visions</div>
+        <label class="q">Dein Untertitel</label>
+        <input type="text" data-key="taglineNew">
+      </div>
+
+      <div class="field">
+        <div class="current"><span class="label">Aktuell · Beschreibung der Karte</span>A living map of the city. Mark a spot that needs cleaning, show it cleaned, and let the before-and-after speak for itself.</div>
+        <label class="q">Wie würdest du die Karte beschreiben?</label>
+        <textarea data-key="mapDescNew"></textarea>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goTo(1)">← Zurück</button>
+        <button class="nav-btn" onclick="goTo(3)">Weiter →</button>
+      </div>
+    </section>
+
+    <!-- 3 VISION-ABGLEICH -->
+    <section class="section" data-step="3">
+      <p class="kicker">3 · Abgleich mit deiner Vision</p>
+      <h2>Wo die Seite dir nicht folgt</h2>
+      <p class="intro">
+        Das hier sind deine eigenen Sätze aus dem ersten Interview. Beim Bauen sind uns drei Stellen
+        aufgefallen, an denen das Gebaute deiner Vision hinterherhinkt. Sag uns, ob du das genauso
+        siehst - und ob es dich stört oder nicht.
+      </p>
+
+      <div class="field">
+        <div class="quote">
+          „Wir finden Stakeholders generationenübergreifend, die zusammen kleine Wunder vollbringen."
+          <span class="src">Du, Interview 1</span>
+        </div>
+        <label class="q">Die Karte braucht ein Smartphone, eine Kamera und Vertrautheit mit Karten-Apps. Ältere Menschen sind damit praktisch ausgeschlossen. Ist das ein Problem?<span class="req">*</span></label>
+        <span class="hint">Wenn ja: wie kämen sie rein? Telefon? Jemand, der für sie einträgt? Zettel am Schwarzen Brett?</span>
+        <textarea data-key="gapGenerations"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="quote">
+          „Gemeinsam sind wir stark." / „Der Kontakt zu Menschen, Schwarmintelligenz."
+          <span class="src">Du, Interview 1</span>
+        </div>
+        <label class="q">So wie die Seite jetzt ist, macht jeder alles allein: allein markieren, allein aufräumen, allein fotografieren. Es gibt keinen Weg zu sagen „ich komme mit". Fehlt das?<span class="req">*</span></label>
+        <span class="hint">Das ist aus unserer Sicht die größte Lücke zwischen dem, was du willst, und dem, was da steht.</span>
+        <textarea data-key="gapTogether"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="quote">
+          „... und sind bereit einen Beitrag finanziell wie auch ideell zu leisten."
+          <span class="src">Du, Interview 1, auf die Frage was in 5 Jahren wahr sein müsste</span>
+        </div>
+        <label class="q">Aktuell kann niemand irgendetwas beitragen - kein Geld, kein Material, keine Zeit, nicht einmal eine Nachricht an dich. Es gibt keine einzige Kontaktmöglichkeit auf der Seite. Was davon soll rein, und was auf keinen Fall?</label>
+        <textarea data-key="gapContribute"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Welche Stelle deiner Vision fehlt sonst noch, die wir gar nicht gesehen haben?</label>
+        <textarea data-key="gapOther"></textarea>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goTo(2)">← Zurück</button>
+        <button class="nav-btn" onclick="goTo(4)">Weiter →</button>
+      </div>
+    </section>
+
+    <!-- 4 NAME UND RAHMEN -->
+    <section class="section" data-step="4">
+      <p class="kicker">4 · Name und Rahmen</p>
+      <h2>Stimmen die Begriffe?</h2>
+      <p class="intro">Kurzer Abschnitt, aber die Antworten sind schwer zu ändern, wenn erst Leute draufgeschaut haben.</p>
+
+      <div class="field">
+        <label class="q">„Smash the Trash" - funktioniert der Name in Sofia?<span class="req">*</span></label>
+        <span class="hint">Englischer Name in einer bulgarischen Stadt. Klingt das gut, albern, aggressiv, fremd? Was sagen bulgarische Ohren dazu?</span>
+        <textarea data-key="nameTrash"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">„storia.ink" als Dach über allem - passt das?<span class="req">*</span></label>
+        <span class="hint">Unter diesem Namen liegt jetzt alles: deine Geschichten, die Karte, später die Auswertung. War das dein Verständnis von storia.ink?</span>
+        <textarea data-key="nameStoria"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Deine Frisbee-Geschichte war im ersten Interview dein Projekt Nummer eins für dieses Jahr. Auf der Seite kommt sie bisher nicht vor. Wo gehört sie hin?</label>
+        <span class="hint">Eigener Bereich? Erste Geschichte unter „Stories"? Oder doch nicht hierher?</span>
+        <textarea data-key="frisbeePlace"></textarea>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goTo(3)">← Zurück</button>
+        <button class="nav-btn" onclick="goTo(5)">Weiter →</button>
+      </div>
+    </section>
+
+    <!-- 5 FELDTEST -->
+    <section class="section" data-step="5">
+      <p class="kicker">5 · Feldtest</p>
+      <h2>Jetzt raus damit</h2>
+      <p class="intro">
+        Der wichtigste Abschnitt. Alles bisher war Draufschauen. Jetzt benutzt du das Ding einmal
+        richtig, so wie es später jemand in deinem Viertel tun soll.
+      </p>
+
+      <div class="task">
+        <h3>Aufgabe: drei echte Stellen eintragen</h3>
+        <p>
+          Nimm dein Handy, geh vor die Tür und trag drei echte Müllstellen in deinem Bezirk ein -
+          mit Foto. Nicht ausgedacht, echt. Danach kommst du hierher zurück und schreibst auf, was
+          dabei nervig war.
+        </p>
+        <a class="btn-link" href="../map/" target="_blank" rel="noopener">Karte öffnen ↗</a>
+      </div>
+
+      <div class="field">
+        <label class="q">Hat es funktioniert?<span class="req">*</span></label>
+        <div class="check-grid">
+          <label class="check-item"><input type="radio" name="fieldWorked" value="Ja, alle drei drin"> Ja, alle drei sind drin</label>
+          <label class="check-item"><input type="radio" name="fieldWorked" value="Teilweise"> Teilweise, es hat gehakt</label>
+          <label class="check-item"><input type="radio" name="fieldWorked" value="Nein, ging nicht"> Nein, ging nicht</label>
+          <label class="check-item"><input type="radio" name="fieldWorked" value="Noch nicht gemacht"> Noch nicht gemacht</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">Was ist schiefgegangen oder hat gehakt?</label>
+        <span class="hint">Auch Kleinigkeiten. Knopf zu klein, Foto zu langsam, Pin an der falschen Stelle, Text unverständlich.</span>
+        <textarea data-key="fieldProblems"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Wie lange hat eine Stelle gedauert, von Handy raus bis gespeichert?</label>
+        <input type="text" data-key="fieldDuration" placeholder="z. B. etwa 40 Sekunden">
+      </div>
+
+      <div class="field">
+        <label class="q">Was hättest du in dem Moment gebraucht, das es nicht gab?<span class="req">*</span></label>
+        <span class="hint">Du stehst vor dem Müllhaufen mit dem Handy in der Hand. Was fehlt genau da?</span>
+        <textarea data-key="fieldMissing"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Würdest du das nächste Woche nochmal machen, ohne dass dich jemand daran erinnert?</label>
+        <div class="check-grid">
+          <label class="check-item"><input type="radio" name="fieldAgain" value="Ja"> Ja</label>
+          <label class="check-item"><input type="radio" name="fieldAgain" value="Nur mit Erinnerung"> Nur wenn mich jemand erinnert</label>
+          <label class="check-item"><input type="radio" name="fieldAgain" value="Eher nicht"> Eher nicht</label>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goTo(4)">← Zurück</button>
+        <button class="nav-btn" onclick="goTo(6)">Weiter →</button>
+      </div>
+    </section>
+
+    <!-- 6 DESIGN -->
+    <section class="section" data-step="6">
+      <p class="kicker">6 · Gestaltung und Bedienung</p>
+      <h2>Was stört dich beim Hinsehen?</h2>
+      <p class="intro">Sei kleinlich. Bei Kleinigkeiten steigen Menschen aus, nicht bei den großen Fragen.</p>
+
+      <div class="field">
+        <label class="q">Was ist hässlich, unpassend oder billig?</label>
+        <span class="hint">Farben, Schrift, Abstände, die Pins, die Knöpfe - was auch immer dir aufstößt.</span>
+        <textarea data-key="designUgly"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Was war schwer zu finden oder zu bedienen?</label>
+        <textarea data-key="designHard"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Was muss weg?<span class="req">*</span></label>
+        <span class="hint">Erzwungene Antwort: nenne mindestens eine Sache, die raus soll. „Nichts" gilt nicht - jede Seite hat zu viel drauf.</span>
+        <textarea data-key="designCut"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Einzelne Stellen, die falsch sind</label>
+        <span class="hint">Für jede: wo genau, und was stimmt nicht.</span>
+        <div class="repeat-list" id="detailList"></div>
+        <button class="btn-add" type="button" onclick="addDetail()">+ Weitere Stelle</button>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goTo(5)">← Zurück</button>
+        <button class="nav-btn" onclick="goTo(7)">Weiter →</button>
+      </div>
+    </section>
+
+    <!-- 7 BULGARISCH -->
+    <section class="section" data-step="7">
+      <p class="kicker">7 · Sprache</p>
+      <h2>Das Bulgarische</h2>
+      <p class="intro">
+        Die bulgarischen Texte wurden ohne Muttersprachler geschrieben. Sie sind wahrscheinlich
+        verständlich, aber vermutlich an einigen Stellen schief. Schalte die Seite oben rechts auf
+        <strong>БГ</strong> und lies durch.
+      </p>
+
+      <div class="field">
+        <label class="q">Gesamteindruck des Bulgarischen<span class="req">*</span></label>
+        <div class="check-grid">
+          <label class="check-item"><input type="radio" name="bgQuality" value="Klingt natürlich"> Klingt natürlich</label>
+          <label class="check-item"><input type="radio" name="bgQuality" value="Verständlich, aber steif"> Verständlich, aber steif</label>
+          <label class="check-item"><input type="radio" name="bgQuality" value="Deutlich übersetzt klingend"> Klingt deutlich nach Übersetzung</label>
+          <label class="check-item"><input type="radio" name="bgQuality" value="Kann ich nicht beurteilen"> Kann ich selbst nicht beurteilen</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">Konkrete Korrekturen</label>
+        <span class="hint">Falscher Text und wie es richtig heißen muss. Lieber grob als gar nicht - jemand aus Sofia kann später drübergehen.</span>
+        <div class="repeat-list" id="bgList"></div>
+        <button class="btn-add" type="button" onclick="addBg()">+ Weitere Korrektur</button>
+      </div>
+
+      <div class="field">
+        <label class="q">Wer aus deinem Umfeld könnte das komplett gegenlesen - mit Namen?</label>
+        <span class="hint">Muttersprachler, eine halbe Stunde Arbeit. Wen fragst du?</span>
+        <input type="text" data-key="bgProofreader">
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goTo(6)">← Zurück</button>
+        <button class="nav-btn" onclick="goTo(8)">Weiter →</button>
+      </div>
+    </section>
+
+    <!-- 8 DIE ERSTEN MENSCHEN -->
+    <section class="section" data-step="8">
+      <p class="kicker">8 · Die ersten Menschen</p>
+      <h2>Wer sieht es zuerst?</h2>
+      <p class="intro">
+        Eine leere Karte sieht aus wie ein aufgegebenes Projekt. Bevor irgendjemand Fremdes den Link
+        bekommt, sollten 20 bis 30 echte Stellen drauf sein. Danach kommen Menschen ins Spiel.
+      </p>
+
+      <div class="field">
+        <label class="q">Wann hast du die 20 bis 30 Stellen eingetragen?<span class="req">*</span></label>
+        <span class="hint">Ein Datum, kein „bald". Wenn du es nicht selbst machen willst, sag das - dann brauchen wir einen anderen Plan.</span>
+        <input type="date" data-key="seedDate">
+      </div>
+
+      <div class="field">
+        <label class="q">Fünf Menschen in Sofia, die es als erste sehen sollen<span class="req">*</span></label>
+        <span class="hint">Mit Namen. Keine Zielgruppen, keine „Leute aus dem Viertel". Namen.</span>
+        <div class="repeat-list" id="peopleList"></div>
+        <button class="btn-add" type="button" onclick="addPerson()">+ Weitere Person</button>
+      </div>
+
+      <div class="field">
+        <label class="q">Was hält dich davon ab, den Link heute zu verschicken?</label>
+        <span class="hint">Falls dich etwas abhält: das ist die eigentlich wichtige Information.</span>
+        <textarea data-key="sendBlocker"></textarea>
+      </div>
+
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goTo(7)">← Zurück</button>
+        <button class="nav-btn" onclick="goTo(9)">Weiter →</button>
+      </div>
+    </section>
+
+    <!-- 9 ABSCHLUSS -->
+    <section class="section" data-step="9">
+      <p class="kicker">9 · Abschluss</p>
+      <h2>Nächster Schritt und Export</h2>
+
+      <div class="field">
+        <label class="q">Wenn nur eine einzige Sache geändert werden könnte, welche?<span class="req">*</span></label>
+        <span class="hint">Eine. Die wird zuerst gebaut.</span>
+        <textarea data-key="oneChange"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Was machst du selbst als nächstes - und bis wann?<span class="req">*</span></label>
+        <textarea data-key="nextStep"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">Datum</label>
+        <input type="date" data-key="nextStepDate">
+      </div>
+
+      <p class="intro" style="margin-top:26px">
+        Fertig. Kopieren oder herunterladen und an Ben schicken.
+      </p>
+
+      <div class="export-actions">
+        <button class="primary" type="button" onclick="copyAll()">Als Text kopieren</button>
+        <button type="button" onclick="downloadTxt()">Download .txt</button>
+        <button type="button" onclick="downloadJson()">Download .json</button>
+      </div>
+      <div id="copyFlash" class="save-note" style="min-height:16px"></div>
+
+      <textarea class="summary" id="summaryView" readonly></textarea>
+
+      <div class="nav-row">
+        <button class="nav-btn secondary" onclick="goTo(8)">← Zurück</button>
+        <span></span>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="save-note" id="saveNote">Änderungen werden automatisch lokal gespeichert.</div>
+  <div class="footer-reset"><button type="button" onclick="resetAll()">Alle Antworten löschen und neu starten</button></div>
+</div>
+
+<script>
+const KEY = "storia_review_v1";
+const STEPS = 9;
+
+let state = {
+  firstGuess:"", firstFeel:"", firstUnclear:"", feelsMe:"", feelsMeWhy:"",
+  heroTitleNew:"", heroLedeNew:"", taglineNew:"", mapDescNew:"",
+  gapGenerations:"", gapTogether:"", gapContribute:"", gapOther:"",
+  nameTrash:"", nameStoria:"", frisbeePlace:"",
+  fieldWorked:"", fieldProblems:"", fieldDuration:"", fieldMissing:"", fieldAgain:"",
+  designUgly:"", designHard:"", designCut:"", details:[],
+  bgQuality:"", bgFixes:[], bgProofreader:"",
+  seedDate:"", people:[], sendBlocker:"",
+  oneChange:"", nextStep:"", nextStepDate:"",
+  step: 0
+};
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch (e) { console.warn("Gespeicherte Antworten nicht lesbar:", e); }
+}
+
+let flashTimer = null;
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    const n = document.getElementById("saveNote");
+    n.textContent = "Gespeichert.";
+    n.classList.add("flash");
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => {
+      n.textContent = "Änderungen werden automatisch lokal gespeichert.";
+      n.classList.remove("flash");
+    }, 1200);
+  } catch (e) { console.warn("Speichern fehlgeschlagen:", e); }
+}
+
+/* ---------- simple fields ---------- */
+function bindFields() {
+  document.querySelectorAll("[data-key]").forEach(el => {
+    const k = el.getAttribute("data-key");
+    el.value = state[k] || "";
+    el.addEventListener("input", () => { state[k] = el.value; save(); });
+  });
+}
+
+/* ---------- radio groups ---------- */
+const RADIOS = {
+  feelsMe: "feelsMe",
+  fieldWorked: "fieldWorked",
+  fieldAgain: "fieldAgain",
+  bgQuality: "bgQuality"
+};
+function bindRadios() {
+  Object.entries(RADIOS).forEach(([name, key]) => {
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+      r.checked = state[key] === r.value;
+      r.addEventListener("change", () => {
+        if (r.checked) { state[key] = r.value; save(); }
+      });
+    });
+  });
+}
+
+/* ---------- repeatables ---------- */
+const LISTS = {
+  details: {
+    el: "detailList", label: "Stelle",
+    fields: [
+      { k: "where", label: "Wo auf der Seite?", type: "text" },
+      { k: "what",  label: "Was stimmt nicht?", type: "area" }
+    ]
+  },
+  bgFixes: {
+    el: "bgList", label: "Korrektur",
+    fields: [
+      { k: "wrong",   label: "Falscher Text", type: "text" },
+      { k: "correct", label: "Richtig wäre",  type: "text" }
+    ]
+  },
+  people: {
+    el: "peopleList", label: "Person",
+    fields: [
+      { k: "name", label: "Name", type: "text" },
+      { k: "why",  label: "Warum diese Person?", type: "text" }
+    ]
+  }
+};
+
+function renderList(listKey) {
+  const cfg = LISTS[listKey];
+  const host = document.getElementById(cfg.el);
+  if (!host) return;
+  if (state[listKey].length === 0) {
+    state[listKey].push(emptyRow(cfg));
+  }
+  host.innerHTML = "";
+  state[listKey].forEach((row, i) => {
+    const card = document.createElement("div");
+    card.className = "repeat-card";
+    const removeBtn = state[listKey].length > 1
+      ? `<button class="remove" type="button" data-list="${listKey}" data-i="${i}">Entfernen</button>` : "";
+    card.innerHTML = `<div class="idx">${cfg.label} ${i + 1}</div>${removeBtn}` +
+      cfg.fields.map(f => `
+        <div class="sub">
+          <label>${f.label}</label>
+          ${f.type === "area"
+            ? `<textarea data-list="${listKey}" data-i="${i}" data-f="${f.k}">${esc(row[f.k])}</textarea>`
+            : `<input type="text" data-list="${listKey}" data-i="${i}" data-f="${f.k}" value="${escAttr(row[f.k])}">`}
+        </div>`).join("");
+    host.appendChild(card);
+  });
+}
+
+function emptyRow(cfg) {
+  const r = {};
+  cfg.fields.forEach(f => (r[f.k] = ""));
+  return r;
+}
+
+function addRow(listKey) {
+  state[listKey].push(emptyRow(LISTS[listKey]));
+  renderList(listKey);
+  save();
+}
+function addDetail() { addRow("details"); }
+function addBg()     { addRow("bgFixes"); }
+function addPerson() { addRow("people"); }
+
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  const list = t.getAttribute && t.getAttribute("data-list");
+  if (!list || !t.hasAttribute("data-f")) return;
+  state[list][+t.getAttribute("data-i")][t.getAttribute("data-f")] = t.value;
+  save();
+});
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".remove");
+  if (!btn) return;
+  const list = btn.getAttribute("data-list");
+  state[list].splice(+btn.getAttribute("data-i"), 1);
+  renderList(list);
+  save();
+});
+
+/* ---------- navigation ---------- */
+function goTo(step) {
+  state.step = step;
+  document.querySelectorAll(".section").forEach(s => {
+    s.classList.toggle("active", +s.getAttribute("data-step") === step);
+  });
+  document.getElementById("stepLabel").textContent = `Schritt ${step} von ${STEPS}`;
+  document.getElementById("progressFill").style.width = `${(step / STEPS) * 100}%`;
+  if (step === STEPS) renderSummary();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  save();
+}
+
+/* ---------- export ---------- */
+function line(label, val) { return `${label}: ${val && String(val).trim() ? val : "-"}`; }
+
+function buildText() {
+  const L = [];
+  L.push("REVIEW-INTERVIEW storia.ink - STEFFEN");
+  L.push(`Exportiert am: ${new Date().toLocaleString("de-DE")}`);
+  L.push("=".repeat(52));
+
+  L.push("\n1. ERSTER EINDRUCK");
+  L.push(line("Worum es zu gehen schien", state.firstGuess));
+  L.push(line("Gefühl", state.firstFeel));
+  L.push(line("Sofort unklar", state.firstUnclear));
+  L.push(line("Fühlt sich nach mir an", state.feelsMe));
+  L.push(line("Woran festgemacht", state.feelsMeWhy));
+
+  L.push("\n2. DEINE STIMME (Textentwürfe zum Ersetzen)");
+  L.push(line("Neue Überschrift", state.heroTitleNew));
+  L.push(line("Neue Einleitung", state.heroLedeNew));
+  L.push(line("Neuer Untertitel", state.taglineNew));
+  L.push(line("Neue Kartenbeschreibung", state.mapDescNew));
+
+  L.push("\n3. ABGLEICH MIT DER VISION");
+  L.push(line("Generationenübergreifend / Smartphone-Hürde", state.gapGenerations));
+  L.push(line("Gemeinsam statt allein", state.gapTogether));
+  L.push(line("Beitrag leisten / Kontakt", state.gapContribute));
+  L.push(line("Weitere Lücke", state.gapOther));
+
+  L.push("\n4. NAME UND RAHMEN");
+  L.push(line("Smash the Trash in Sofia", state.nameTrash));
+  L.push(line("storia.ink als Dach", state.nameStoria));
+  L.push(line("Wohin mit der Frisbee-Geschichte", state.frisbeePlace));
+
+  L.push("\n5. FELDTEST");
+  L.push(line("Hat es funktioniert", state.fieldWorked));
+  L.push(line("Probleme", state.fieldProblems));
+  L.push(line("Dauer pro Stelle", state.fieldDuration));
+  L.push(line("Was vor Ort gefehlt hat", state.fieldMissing));
+  L.push(line("Nochmal ohne Erinnerung", state.fieldAgain));
+
+  L.push("\n6. GESTALTUNG UND BEDIENUNG");
+  L.push(line("Hässlich / unpassend", state.designUgly));
+  L.push(line("Schwer zu bedienen", state.designHard));
+  L.push(line("Muss weg", state.designCut));
+  L.push("Einzelne Stellen:");
+  const details = state.details.filter(d => d.where || d.what);
+  if (!details.length) L.push("  - keine -");
+  details.forEach((d, i) => L.push(`  [${i + 1}] ${d.where || "(ohne Ort)"} -> ${d.what || "-"}`));
+
+  L.push("\n7. BULGARISCH");
+  L.push(line("Gesamteindruck", state.bgQuality));
+  L.push("Korrekturen:");
+  const fixes = state.bgFixes.filter(f => f.wrong || f.correct);
+  if (!fixes.length) L.push("  - keine -");
+  fixes.forEach((f, i) => L.push(`  [${i + 1}] "${f.wrong || "?"}" -> "${f.correct || "?"}"`));
+  L.push(line("Möglicher Korrekturleser", state.bgProofreader));
+
+  L.push("\n8. DIE ERSTEN MENSCHEN");
+  L.push(line("Datum für 20-30 Stellen", state.seedDate));
+  L.push("Personen:");
+  const people = state.people.filter(p => p.name || p.why);
+  if (!people.length) L.push("  - keine genannt -");
+  people.forEach((p, i) => L.push(`  [${i + 1}] ${p.name || "(ohne Name)"} - ${p.why || "-"}`));
+  L.push(line("Was vom Verschicken abhält", state.sendBlocker));
+
+  L.push("\n9. ABSCHLUSS");
+  L.push(line("Die eine Änderung", state.oneChange));
+  L.push(line("Mein nächster Schritt", state.nextStep));
+  L.push(line("Bis wann", state.nextStepDate));
+
+  return L.join("\n");
+}
+
+function renderSummary() {
+  document.getElementById("summaryView").value = buildText();
+}
+
+function copyAll() {
+  const text = buildText();
+  const flash = document.getElementById("copyFlash");
+  const done = () => {
+    flash.textContent = "Kopiert - jetzt an Ben einfügen.";
+    setTimeout(() => (flash.textContent = ""), 3000);
+  };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else fallback();
+  function fallback() {
+    const ta = document.getElementById("summaryView");
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    done();
+  }
+}
+
+function downloadTxt()  { dl(buildText(), "storia-review-steffen.txt", "text/plain"); }
+function downloadJson() {
+  dl(JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2),
+     "storia-review-steffen.json", "application/json");
+}
+function dl(content, filename, mime) {
+  const url = URL.createObjectURL(new Blob([content], { type: mime }));
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function resetAll() {
+  if (!confirm("Wirklich alle Antworten löschen?")) return;
+  localStorage.removeItem(KEY);
+  location.reload();
+}
+
+/* ---------- helpers ---------- */
+function esc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function escAttr(s) { return esc(s).replace(/"/g, "&quot;"); }
+
+/* ---------- init ---------- */
+function init() {
+  load();
+  bindFields();
+  bindRadios();
+  Object.keys(LISTS).forEach(renderList);
+  goTo(state.step || 0);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+
+</body>
+</html>
